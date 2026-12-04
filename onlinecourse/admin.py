@@ -1,4 +1,5 @@
 from django.contrib import admin
+from .models import Course, Lesson, Instructor, Learner, Question, Choice, Submission
 # <HINT> Import any new Models here
 from .models import Course, Lesson, Instructor, Learner
 
@@ -21,10 +22,25 @@ class CourseAdmin(admin.ModelAdmin):
 class LessonAdmin(admin.ModelAdmin):
     list_display = ['title']
 
+class ChoiceInline(admin.StackedInline):
+    model = Choice
+    extra = 5
 
+
+class QuestionInline(admin.StackedInline):
+    model = Question
+    extra = 2
+
+
+class QuestionAdmin(admin.ModelAdmin):
+    inlines = [ChoiceInline]
+    list_display = ('question_text', 'grade')
 # <HINT> Register Question and Choice models here
 
 admin.site.register(Course, CourseAdmin)
 admin.site.register(Lesson, LessonAdmin)
 admin.site.register(Instructor)
 admin.site.register(Learner)
+admin.site.register(Question, QuestionAdmin)
+admin.site.register(Choice)
+admin.site.register(Submission)
